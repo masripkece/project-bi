@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Summary Stats for Transactions -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-3">
+        <div class="kpi-card">
+            <div class="kpi-label mb-1">Total Transaksi Valid</div>
+            <div id="statTxCount" class="kpi-value {% if stats.total_transactions is none %}unavailable{% endif %}">
+                {{ stats.total_transactions | fmt_int }}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-3">
+        <div class="kpi-card">
+            <div class="kpi-label mb-1">Pelanggan Unik</div>
+            <div id="statCustCount" class="kpi-value {% if stats.total_customers is none %}unavailable{% endif %}">
+                {{ stats.total_customers | fmt_int }}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-3">
+        <div class="kpi-card">
+            <div class="kpi-label mb-1">Produk Unik</div>
+            <div id="statProdCount" class="kpi-value {% if stats.total_products is none %}unavailable{% endif %}">
+                {{ stats.total_products | fmt_int }}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-3">
+        <div class="kpi-card">
+            <div class="kpi-label mb-1">Sumber Data</div>
+            <div id="statTxSource" class="fw-semibold text-dark small mt-2">{{ stats.transaction_source }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Dataset CSV -->
+<div class="bi-card mb-4">
+    <div class="bi-card-header">
+        <div>
+            <h2 class="bi-card-title">Unggah Dataset Transaksi (CSV)</h2>
+            <p class="bi-card-subtitle">
+                Kolom wajib: <code>TransactionID</code>, <code>CustomerID</code>, <code>Products</code>, <code>Timestamp</code>. Data diproses langsung di memori tanpa menyimpan file sementara di server.
+            </p>
+        </div>
+    </div>
+
+    <div id="csvDropzone" class="upload-dropzone">
+        <input id="csvFileInput" type="file" accept=".csv,text/csv" class="d-none">
+        <div class="mb-2 text-indigo-600">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="fw-semibold text-dark">Klik untuk memilih file CSV atau seret dan lepas di sini</div>
+        <div class="small text-muted mt-1">Mendukung nama file bebas selama format kolom valid dan file tidak kosong</div>
+    </div>
+
+    <div id="uploadLoading" class="loading-panel">
+        <div class="spinner-border spinner-border-sm" role="status"></div>
+        <div class="small fw-medium">Memvalidasi kolom, membersihkan duplikasi, dan memuat data transaksi...</div>
+    </div>
+
+    <div id="uploadAlertBox" class="mt-3"></div>
+</div>
+
+<!-- Transaction Table + Search + Date Filter -->
+<div class="bi-card">
+    <div class="bi-card-header">
+        <div>
+            <h2 class="bi-card-title">Daftar Transaksi</h2>
+            <p id="txCountInfo" class="bi-card-subtitle">Memeriksa data transaksi...</p>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-3 align-items-end">
+        <div class="col-12 col-md-5">
+            <label for="txSearchInput" class="form-label small fw-semibold text-muted mb-1">Cari Transaksi / Pelanggan / Produk</label>
+            <input id="txSearchInput" type="text" class="form-control" placeholder="Contoh: Milk, Cereal, T1001...">
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="txStartDate" class="form-label small fw-semibold text-muted mb-1">Tanggal Mulai</label>
+            <input id="txStartDate" type="date" class="form-control" {% if stats.date_min %}min="{{ stats.date_min }}"{% endif %} {% if stats.date_max %}max="{{ stats.date_max }}"{% endif %}>
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="txEndDate" class="form-label small fw-semibold text-muted mb-1">Tanggal Akhir</label>
+            <input id="txEndDate" type="date" class="form-control" {% if stats.date_min %}min="{{ stats.date_min }}"{% endif %} {% if stats.date_max %}max="{{ stats.date_max }}"{% endif %}>
+        </div>
+        <div class="col-12 col-md-1 d-grid">
+            <button id="txResetFilterBtn" type="button" class="btn btn-outline-slate justify-content-center">Reset</button>
+        </div>
+    </div>
+
+    <div class="bi-table-wrap">
+        <table class="bi-table">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Customer ID</th>
+                    <th>Daftar Produk</th>
+                    <th class="text-center">Jumlah Item</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody id="txTableBody">
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">Memuat data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="txPagination" class="d-flex justify-content-end mt-3"></div>
+</div>
+{% endblock %}

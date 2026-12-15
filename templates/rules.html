@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bi-card">
+    <div class="bi-card-header">
+        <div>
+            <h2 class="bi-card-title">Tabel Association Rules</h2>
+            <p id="rulesCountInfo" class="bi-card-subtitle">
+                Total {{ stats.total_rules | fmt_int }} aturan asosiasi ditemukan
+            </p>
+        </div>
+        <a href="{{ url_for('export_rules') }}" class="btn btn-indigo btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+        </a>
+    </div>
+
+    <!-- Filter & Sorting Controls -->
+    <div class="row g-2 mb-3 align-items-end">
+        <div class="col-12 col-md-3">
+            <label for="rulesSearchInput" class="form-label small fw-semibold text-muted mb-1">Cari Produk</label>
+            <input id="rulesSearchInput" type="text" class="form-control" placeholder="Cari antecedents / consequents...">
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="rulesMinLift" class="form-label small fw-semibold text-muted mb-1">Min. Lift</label>
+            <input id="rulesMinLift" type="number" step="0.1" min="0" class="form-control" placeholder="Contoh: 1.0">
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="rulesMinConf" class="form-label small fw-semibold text-muted mb-1">Min. Confidence (0-1)</label>
+            <input id="rulesMinConf" type="number" step="0.05" min="0" max="1" class="form-control" placeholder="Contoh: 0.4">
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="rulesTypeFilter" class="form-label small fw-semibold text-muted mb-1">Jenis Asosiasi</label>
+            <select id="rulesTypeFilter" class="form-select">
+                <option value="all">Semua Jenis</option>
+                <option value="Positif">Lift &gt; 1 (Positif)</option>
+                <option value="Netral">Lift = 1 (Netral)</option>
+                <option value="Negatif">Lift &lt; 1 (Negatif)</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="rulesSortBy" class="form-label small fw-semibold text-muted mb-1">Urutkan</label>
+            <div class="input-group">
+                <select id="rulesSortBy" class="form-select">
+                    <option value="lift" selected>Lift</option>
+                    <option value="confidence">Confidence</option>
+                    <option value="support">Support</option>
+                </select>
+                <select id="rulesSortDir" class="form-select" style="max-width: 82px;">
+                    <option value="desc" selected>Turun</option>
+                    <option value="asc">Naik</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-12 col-md-1 d-grid">
+            <button id="rulesResetBtn" type="button" class="btn btn-outline-slate justify-content-center">Reset</button>
+        </div>
+    </div>
+
+    <div class="bi-table-wrap">
+        <table class="bi-table">
+            <thead>
+                <tr>
+                    <th>Antecedents</th>
+                    <th>Consequents</th>
+                    <th>Support</th>
+                    <th>Confidence</th>
+                    <th>Lift</th>
+                    <th>Indikator Asosiasi</th>
+                </tr>
+            </thead>
+            <tbody id="rulesTableBody">
+                {% if initial_rules.available and initial_rules['items'] %}
+                    {% for row in initial_rules['items'] %}
+                    <tr>
+                        <td><span class="product-pill">{{ row.antecedents }}</span></td>
+                        <td><span class="product-pill">{{ row.consequents }}</span></td>
+                        <td class="fw-medium">{{ row.support | fmt_pct }}</td>
+                        <td class="fw-medium">{{ row.confidence | fmt_pct }}</td>
+                        <td class="fw-bold">{{ row.lift | fmt_num }}</td>
+                        <td>
+                            {% if row.association_type == 'Positif' %}
+                                <span class="badge-soft-green">Lift &gt; 1: Asosiasi Positif</span>
+                            {% elif row.association_type == 'Netral' %}
+                                <span class="badge-soft-neutral">Lift = 1: Tidak Ada Asosiasi</span>
+                            {% else %}
+                                <span class="badge-soft-amber">Lift &lt; 1: Asosiasi Negatif</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">Data association rules belum tersedia.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="rulesPagination" class="d-flex justify-content-end mt-3"></div>
+</div>
+{% endblock %}

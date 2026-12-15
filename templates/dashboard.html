@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+{{ bokeh_js | safe }}
+{% endblock %}
+
+{% block content %}
+<div class="dash-grid">
+    {% if not stats.has_transactions %}
+    <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0 py-2 px-3 border-0 shadow-sm" style="background-color: #fffbeb; color: #92400e; border-radius: 10px; font-size: 0.82rem;">
+        <div>
+            <strong>Dataset transaksi (<code>products.csv</code>) belum dimuat.</strong>
+            Frequent Itemsets ({{ stats.total_itemsets | fmt_int }}) &amp; Association Rules ({{ stats.total_rules | fmt_int }}) awal tetap tersedia.
+        </div>
+        <a href="{{ url_for('transactions_page') }}" class="btn btn-indigo btn-sm py-1 px-2">Unggah CSV</a>
+    </div>
+    {% endif %}
+
+    <!-- Row 1: 5 KPI Summary Cards -->
+    <div class="row g-2 dash-kpi-row">
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card dash-kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Transaksi</span>
+                    <div class="kpi-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+                    </div>
+                </div>
+                {% if stats.total_transactions is not none %}
+                    <div class="kpi-value">{{ stats.total_transactions | fmt_int }}</div>
+                    <div class="kpi-meta">{{ stats.date_min or '-' }} s/d {{ stats.date_max or '-' }}</div>
+                {% else %}
+                    <div class="kpi-value unavailable">Belum tersedia</div>
+                    <div class="kpi-meta">Menunggu dataset</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card dash-kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Pelanggan</span>
+                    <div class="kpi-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                </div>
+                {% if stats.total_customers is not none %}
+                    <div class="kpi-value">{{ stats.total_customers | fmt_int }}</div>
+                    <div class="kpi-meta">CustomerID unik</div>
+                {% else %}
+                    <div class="kpi-value unavailable">Belum tersedia</div>
+                    <div class="kpi-meta">Menunggu dataset</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card dash-kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Produk Unik</span>
+                    <div class="kpi-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    </div>
+                </div>
+                {% if stats.total_products is not none %}
+                    <div class="kpi-value">{{ stats.total_products | fmt_int }}</div>
+                    <div class="kpi-meta">
+                        {% if stats.products_source == 'transactions' %}
+                            Produk aktif tercatat
+                        {% else %}
+                            Dari itemset awal
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="kpi-value unavailable">Belum tersedia</div>
+                    <div class="kpi-meta">Belum ada produk</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-6 col-md-6 col-xl">
+            <div class="kpi-card dash-kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Frequent Itemsets</span>
+                    <div class="kpi-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+                <div class="kpi-value">{{ stats.total_itemsets | fmt_int }}</div>
+                <div class="kpi-meta">Kombinasi memenuhi support</div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl">
+            <div class="kpi-card dash-kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Association Rules</span>
+                    <div class="kpi-icon green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                </div>
+                <div class="kpi-value">{{ stats.total_rules | fmt_int }}</div>
+                <div class="kpi-meta">Aturan asosiasi aktif</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Flexible Full-Height Charts -->
+    <div class="row g-3 dash-charts-row">
+        <div class="col-12 col-lg-6 dash-chart-col">
+            <div class="bi-card dash-chart-card">
+                <div class="bi-card-header dash-card-header">
+                    <div>
+                        <h2 class="bi-card-title">Tren Transaksi Berdasarkan Tanggal</h2>
+                        <p class="bi-card-subtitle">Distribusi jumlah transaksi harian aktual</p>
+                    </div>
+                    <span class="badge-soft-indigo">Bokeh Interaktif</span>
+                </div>
+                {% if chart_divs.trend_chart %}
+                    <div class="bokeh-host dash-bokeh-host">{{ chart_divs.trend_chart | safe }}</div>
+                {% else %}
+                    <div class="empty-state flex-grow-1 d-flex flex-column justify-content-center">
+                        <div class="empty-state-title">Grafik Tren Tanggal Belum Tersedia</div>
+                        <p class="small mb-2">Unggah file transaksi CSV pada menu Data Transaksi.</p>
+                        <div><a href="{{ url_for('transactions_page') }}" class="btn btn-outline-slate btn-sm">Buka Data Transaksi</a></div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 dash-chart-col">
+            <div class="bi-card dash-chart-card">
+                <div class="bi-card-header dash-card-header">
+                    <div>
+                        <h2 class="bi-card-title">Top 10 Produk Paling Sering Dibeli</h2>
+                        <p class="bi-card-subtitle">
+                            {% if top_products.source == 'transactions' %}
+                                Dihitung langsung dari dataset transaksi aktif
+                            {% elif top_products.source == 'frequent_itemsets' %}
+                                Berdasarkan Support item tunggal awal
+                            {% else %}
+                                Data produk belum tersedia
+                            {% endif %}
+                        </p>
+                    </div>
+                    <span class="badge-soft-green">Top 10</span>
+                </div>
+                {% if chart_divs.top_products_chart %}
+                    <div class="bokeh-host dash-bokeh-host">{{ chart_divs.top_products_chart | safe }}</div>
+                {% else %}
+                    <div class="empty-state flex-grow-1 d-flex flex-column justify-content-center">
+                        <div class="empty-state-title">Data Top Produk Belum Tersedia</div>
+                        <p class="small mb-0">Unggah dataset transaksi atau jalankan Apriori.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Compact Summary & Last Parameters -->
+    <div class="row g-3 dash-bottom-row">
+        <div class="col-12 col-lg-7">
+            <div class="bi-card dash-compact-card h-100">
+                <div class="bi-card-header dash-card-header">
+                    <h2 class="bi-card-title">Ringkasan Hasil Analisis Apriori</h2>
+                    <a href="{{ url_for('rules_page') }}" class="btn btn-outline-slate btn-sm py-1 px-2" style="font-size: 0.78rem;">Lihat Rules</a>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-12 col-md-7">
+                        {% if stats.top_rule %}
+                        <div class="p-2 px-3 rounded-3 h-100" style="background-color: var(--green-50); border: 1px solid var(--green-100);">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                <span class="badge-soft-green" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">Aturan Terkuat</span>
+                                <span class="small fw-bold text-success">Lift {{ stats.top_rule.lift | fmt_num }}</span>
+                            </div>
+                            <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+                                {{ stats.top_rule.antecedents }} &rarr; {{ stats.top_rule.consequents }}
+                            </div>
+                            <div class="text-secondary" style="font-size: 0.76rem;">
+                                Support <strong>{{ stats.top_rule.support | fmt_pct }}</strong> &middot;
+                                Confidence <strong>{{ stats.top_rule.confidence | fmt_pct }}</strong> &middot;
+                                {{ stats.top_rule.association_type }}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="p-2 px-3 rounded-3 bg-light border h-100 small text-muted d-flex align-items-center">
+                            Belum ada Association Rule yang terbentuk.
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                        {% if stats.top_pair %}
+                        <div class="p-2 px-3 rounded-3 h-100" style="background-color: var(--bg-app); border: 1px solid var(--border-color);">
+                            <div class="text-muted fw-semibold mb-1" style="font-size: 0.72rem;">Kombinasi Multi-Item Tertinggi</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.92rem;">{{ stats.top_pair.itemsets }}</div>
+                            <div class="mt-1">
+                                <span class="badge-soft-indigo" style="font-size: 0.7rem; padding: 0.15rem 0.5rem;">
+                                    Support {{ stats.top_pair.support | fmt_pct }} ({{ stats.top_pair.item_count }} item)
+                                </span>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="p-2 px-3 rounded-3 bg-light border h-100 small text-muted d-flex align-items-center">
+                            Belum ada kombinasi multi-item.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="bi-card dash-compact-card h-100">
+                <div class="bi-card-header dash-card-header">
+                    <h2 class="bi-card-title">Parameter Analisis Terakhir</h2>
+                    <a href="{{ url_for('analysis_page') }}" class="btn btn-indigo btn-sm py-1 px-2" style="font-size: 0.78rem;">Jalankan Ulang</a>
+                </div>
+
+                <div class="row g-2" style="font-size: 0.78rem;">
+                    <div class="col-6">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <div class="text-muted" style="font-size: 0.68rem;">Min. Support</div>
+                            <div class="fw-semibold text-dark">
+                                {% if stats.analysis_meta.min_support is not none %}
+                                    {{ stats.analysis_meta.min_support | fmt_num(4) }} ({{ stats.analysis_meta.min_support | fmt_pct }})
+                                {% else %}
+                                    Belum tersedia
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <div class="text-muted" style="font-size: 0.68rem;">Min. Confidence</div>
+                            <div class="fw-semibold text-dark">
+                                {% if stats.analysis_meta.min_confidence is not none %}
+                                    {{ stats.analysis_meta.min_confidence | fmt_num(4) }} ({{ stats.analysis_meta.min_confidence | fmt_pct }})
+                                {% else %}
+                                    Belum tersedia
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 rounded-2 bg-light border text-truncate">
+                            <div class="text-muted" style="font-size: 0.68rem;">Sumber Model</div>
+                            <div class="fw-semibold text-dark text-truncate">
+                                {% if stats.analysis_meta.source_type == 'apriori_live' %}
+                                    Apriori Langsung
+                                {% elif stats.analysis_meta.source_type == 'precomputed' %}
+                                    CSV Analisis Awal
+                                {% else %}
+                                    Belum tersedia
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 rounded-2 bg-light border text-truncate">
+                            <div class="text-muted" style="font-size: 0.68rem;">Pembaruan{% if stats.analysis_meta.execution_time_ms is not none %} ({{ stats.analysis_meta.execution_time_ms }} ms){% endif %}</div>
+                            <div class="fw-semibold text-dark text-truncate" title="{{ stats.analysis_meta.last_run_at or 'Belum tersedia' }}">
+                                {{ stats.analysis_meta.last_run_at or 'Belum tersedia' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{{ chart_script | safe }}
+{% endblock %}

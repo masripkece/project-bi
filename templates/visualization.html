@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+{{ bokeh_js | safe }}
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- 1. Bar Chart: Top 10 Produk -->
+    <div class="col-12 col-lg-6">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">1. Top 10 Produk Paling Sering Dibeli</h2>
+                    <p class="bi-card-subtitle">
+                        {% if top_products.source == 'transactions' %}
+                            Sumber: Data transaksi aktual
+                        {% elif top_products.source == 'frequent_itemsets' %}
+                            Sumber: Frequent itemsets (item tunggal)
+                        {% else %}
+                            Data belum tersedia
+                        {% endif %}
+                    </p>
+                </div>
+                <span class="badge-soft-indigo">Bar Chart</span>
+            </div>
+            {% if chart_divs.top_products_chart %}
+                <div class="bokeh-host">{{ chart_divs.top_products_chart | safe }}</div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-title">Data Produk Belum Tersedia</div>
+                    <p class="small mb-0">Unggah dataset transaksi untuk melihat grafik produk terpopuler.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 2. Scatter Plot: Support vs Confidence -->
+    <div class="col-12 col-lg-6">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">2. Hubungan Support &amp; Confidence</h2>
+                    <p class="bi-card-subtitle">Setiap titik merepresentasikan satu Association Rule aktual</p>
+                </div>
+                <span class="badge-soft-green">Scatter Plot</span>
+            </div>
+            {% if chart_divs.scatter_chart %}
+                <div class="bokeh-host">{{ chart_divs.scatter_chart | safe }}</div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-title">Belum Ada Association Rules</div>
+                    <p class="small mb-0">Jalankan analisis Apriori untuk memvisualisasikan sebaran Support dan Confidence.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 3. Horizontal Bar Chart: Top Rules by Lift -->
+    <div class="col-12 col-lg-6">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">3. Top Association Rules Berdasarkan Lift</h2>
+                    <p class="bi-card-subtitle">Nilai Lift &gt; 1 menandakan asosiasi positif antarproduk</p>
+                </div>
+                <span class="badge-soft-green">Horizontal Bar</span>
+            </div>
+            {% if chart_divs.lift_chart %}
+                <div class="bokeh-host">{{ chart_divs.lift_chart | safe }}</div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-title">Belum Ada Association Rules</div>
+                    <p class="small mb-0">Tidak ada aturan asosiasi yang tersedia untuk peringkat Lift.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 4. Line Chart: Tren Transaksi Berdasarkan Tanggal -->
+    <div class="col-12 col-lg-6">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">4. Tren Transaksi Berdasarkan Tanggal</h2>
+                    <p class="bi-card-subtitle">Pergerakan volume transaksi harian</p>
+                </div>
+                <span class="badge-soft-indigo">Line Chart</span>
+            </div>
+            {% if chart_divs.trend_chart %}
+                <div class="bokeh-host">{{ chart_divs.trend_chart | safe }}</div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-title">Data Tren Tanggal Belum Tersedia</div>
+                    <p class="small mb-2">Grafik ini memerlukan dataset transaksi dengan kolom <code>Timestamp</code>.</p>
+                    <a href="{{ url_for('transactions_page') }}" class="btn btn-outline-slate btn-sm">Unggah Dataset CSV</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 5. Heatmap: Ko-okurensi Pasangan Produk -->
+    <div class="col-12">
+        <div class="bi-card">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">5. Heatmap Frekuensi Kemunculan Pasangan Produk</h2>
+                    <p class="bi-card-subtitle">
+                        Matriks Support (%) kemunculan bersama untuk 12 produk teratas
+                        {% if cooccurrence.source == 'transactions' %}
+                            (dihitung dari transaksi aktif)
+                        {% elif cooccurrence.source == 'frequent_itemsets' %}
+                            (dihitung dari frequent itemsets)
+                        {% endif %}
+                    </p>
+                </div>
+                <span class="badge-soft-indigo">Heatmap Bokeh</span>
+            </div>
+            {% if chart_divs.heatmap_chart %}
+                <div class="bokeh-host">{{ chart_divs.heatmap_chart | safe }}</div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-title">Data Pasangan Produk Belum Tersedia</div>
+                    <p class="small mb-0">Heatmap akan muncul setelah tersedia data transaksi atau frequent itemsets 2-item.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{{ chart_script | safe }}
+{% endblock %}

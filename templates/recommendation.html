@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bi-card mb-4" style="background-color: var(--indigo-50); border-color: var(--indigo-100);">
+    <div class="d-flex align-items-start gap-3">
+        <div class="kpi-icon flex-shrink-0" style="background-color: #ffffff;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="small text-dark">
+            <strong>Catatan Metodologi:</strong> Association Rule Mining mengidentifikasi pola kemunculan produk secara bersamaan dalam keranjang belanja. Metrik Support, Confidence, dan Lift menunjukkan kekuatan asosiasi statistik, <strong>bukan hubungan sebab-akibat</strong>. Gunakan rekomendasi di bawah ini sebagai dasar eksperimen pemasaran dan penataan produk.
+        </div>
+    </div>
+</div>
+
+{% if recommendations %}
+<div class="row g-4">
+    {% for rec in recommendations %}
+    <div class="col-12 col-xl-6">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <div class="small text-muted fw-semibold mb-1">Pola Asosiasi #{{ rec.id }}</div>
+                    <h2 class="bi-card-title fs-5">
+                        {{ rec.main_product }} &rarr; {{ rec.related_product }}
+                    </h2>
+                </div>
+                {% if rec.strength_badge == 'success' %}
+                    <span class="badge-soft-green">{{ rec.strength }}</span>
+                {% elif rec.strength_badge == 'indigo' %}
+                    <span class="badge-soft-indigo">{{ rec.strength }}</span>
+                {% elif rec.strength_badge == 'warning' %}
+                    <span class="badge-soft-amber">{{ rec.strength }}</span>
+                {% else %}
+                    <span class="badge-soft-neutral">{{ rec.strength }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Metrics Summary -->
+            <div class="row g-2 mb-3">
+                <div class="col-6 col-sm-3">
+                    <div class="p-2 rounded-3 bg-light border text-center">
+                        <div class="text-muted" style="font-size: 0.7rem;">Produk Utama</div>
+                        <div class="fw-semibold small text-dark text-truncate" title="{{ rec.main_product }}">{{ rec.main_product }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="p-2 rounded-3 bg-light border text-center">
+                        <div class="text-muted" style="font-size: 0.7rem;">Produk Terkait</div>
+                        <div class="fw-semibold small text-dark text-truncate" title="{{ rec.related_product }}">{{ rec.related_product }}</div>
+                    </div>
+                </div>
+                <div class="col-4 col-sm-2">
+                    <div class="p-2 rounded-3 bg-light border text-center">
+                        <div class="text-muted" style="font-size: 0.7rem;">Support</div>
+                        <div class="fw-bold small text-dark">{{ rec.support | fmt_pct }}</div>
+                    </div>
+                </div>
+                <div class="col-4 col-sm-2">
+                    <div class="p-2 rounded-3 bg-light border text-center">
+                        <div class="text-muted" style="font-size: 0.7rem;">Confidence</div>
+                        <div class="fw-bold small text-dark">{{ rec.confidence | fmt_pct }}</div>
+                    </div>
+                </div>
+                <div class="col-4 col-sm-2">
+                    <div class="p-2 rounded-3 border text-center" style="background-color: var(--green-50); border-color: var(--green-100) !important;">
+                        <div class="text-muted" style="font-size: 0.7rem;">Lift</div>
+                        <div class="fw-bold small text-success">{{ rec.lift | fmt_num }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="small text-secondary mb-3">{{ rec.summary_text }}</p>
+
+            <div class="row g-2 small">
+                <div class="col-12 col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background-color: #fafbfc;">
+                        <div class="fw-semibold text-dark mb-1">Potensi Bundling Produk</div>
+                        <div class="text-secondary">{{ rec.strategies.bundling }}</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background-color: #fafbfc;">
+                        <div class="fw-semibold text-dark mb-1">Rekomendasi Cross-Selling</div>
+                        <div class="text-secondary">{{ rec.strategies.cross_selling }}</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background-color: #fafbfc;">
+                        <div class="fw-semibold text-dark mb-1">Strategi Penempatan Produk</div>
+                        <div class="text-secondary">{{ rec.strategies.placement }}</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background-color: #fafbfc;">
+                        <div class="fw-semibold text-dark mb-1">Ide Promosi</div>
+                        <div class="text-secondary">{{ rec.strategies.promotion }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bi-card">
+    <div class="empty-state">
+        <div class="empty-state-title">Belum Ada Rekomendasi Bisnis</div>
+        <p class="small mb-3">Belum tersedia Association Rules untuk diterjemahkan menjadi rekomendasi. Silakan jalankan analisis Apriori terlebih dahulu.</p>
+        <a href="{{ url_for('analysis_page') }}" class="btn btn-indigo btn-sm">Buka Analisis Apriori</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

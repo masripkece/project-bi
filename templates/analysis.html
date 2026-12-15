@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Parameter Configuration Card -->
+    <div class="col-12 col-lg-5">
+        <div class="bi-card h-100">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">Parameter Algoritma Apriori</h2>
+                    <p class="bi-card-subtitle">Atur ambang minimum untuk mengekstrak pola pembelian</p>
+                </div>
+            </div>
+
+            {% if not stats.has_transactions %}
+            <div class="alert alert-warning border-0 small mb-3" style="background-color: #fffbeb; color: #92400e;">
+                Dataset transaksi belum dimuat. Untuk menjalankan algoritma Apriori secara langsung, silakan unggah file transaksi CSV pada menu <a href="{{ url_for('transactions_page') }}" class="fw-semibold">Data Transaksi</a> terlebih dahulu.
+            </div>
+            {% endif %}
+
+            <form id="aprioriForm" data-default-support="{{ default_min_support }}" data-default-confidence="{{ default_min_confidence }}">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="minSupportInput" class="form-label fw-semibold small mb-0">Minimum Support</label>
+                        <span class="badge-soft-indigo">0.001 – 1.000</span>
+                    </div>
+                    <input id="minSupportRange" type="range" class="form-range" min="0.005" max="0.5" step="0.005" value="{{ default_min_support }}">
+                    <input id="minSupportInput" type="number" class="form-control mt-1" min="0.001" max="1" step="0.001" value="{{ default_min_support }}" required>
+                    <div class="form-text small">Proporsi minimum kemunculan kombinasi produk terhadap seluruh transaksi (contoh: 0.02 = 2%).</div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="minConfidenceInput" class="form-label fw-semibold small mb-0">Minimum Confidence</label>
+                        <span class="badge-soft-green">0.01 – 1.00</span>
+                    </div>
+                    <input id="minConfidenceRange" type="range" class="form-range" min="0.05" max="1" step="0.01" value="{{ default_min_confidence }}">
+                    <input id="minConfidenceInput" type="number" class="form-control mt-1" min="0.01" max="1" step="0.01" value="{{ default_min_confidence }}" required>
+                    <div class="form-text small">Peluang bersyarat produk konsekuen muncul ketika produk anteseden dibeli (contoh: 0.35 = 35%).</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="maxLenSelect" class="form-label fw-semibold small">Maksimum Panjang Kombinasi (Itemset)</label>
+                    <select id="maxLenSelect" class="form-select">
+                        <option value="all" selected>Semua Panjang (Tanpa Batas)</option>
+                        <option value="2">Maksimal 2 Item</option>
+                        <option value="3">Maksimal 3 Item</option>
+                        <option value="4">Maksimal 4 Item</option>
+                    </select>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button id="runAprioriBtn" type="submit" class="btn btn-indigo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Jalankan Analisis</span>
+                    </button>
+                    <button id="resetParamBtn" type="button" class="btn btn-outline-slate">Reset Parameter</button>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-slate dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Export Hasil
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('export_itemsets') }}">Export Frequent Itemsets (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('export_rules') }}">Export Association Rules (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('export_summary') }}">Export Ringkasan Analisis (CSV)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </form>
+
+            <div id="aprioriLoading" class="loading-panel">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+                <div class="small">
+                    <strong>Sedang memproses algoritma Apriori...</strong><br>
+                    Membaca transaksi &rarr; one-hot encoding &rarr; frequent itemsets &rarr; association rules.
+                </div>
+            </div>
+
+            <div id="aprioriAlertBox" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- Pipeline Info & Latest Output -->
+    <div class="col-12 col-lg-7">
+        <div class="bi-card mb-4">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">Status &amp; Ringkasan Eksekusi Model</h2>
+                    <p class="bi-card-subtitle">Alur pemrosesan: Preprocessing &rarr; One-Hot Encoding &rarr; Apriori &rarr; Rules</p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6 col-sm-3">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="small text-muted">Frequent Itemsets</div>
+                        <div id="resultItemsetsCount" class="fs-5 fw-bold text-dark">{{ stats.total_itemsets | fmt_int }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="small text-muted">Association Rules</div>
+                        <div id="resultRulesCount" class="fs-5 fw-bold text-success">{{ stats.total_rules | fmt_int }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="small text-muted">Durasi Proses</div>
+                        <div id="resultDurationMs" class="fs-6 fw-bold text-dark">
+                            {% if stats.analysis_meta.execution_time_ms is not none %}
+                                {{ stats.analysis_meta.execution_time_ms }} ms
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="small text-muted">Pembaruan</div>
+                        <div id="resultLastRun" class="small fw-semibold text-dark mt-1">{{ stats.analysis_meta.last_run_at or 'Belum tersedia' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bi-card">
+            <div class="bi-card-header">
+                <div>
+                    <h2 class="bi-card-title">Pratinjau Association Rules Teratas</h2>
+                    <p class="bi-card-subtitle">Diurutkan berdasarkan nilai Lift tertinggi</p>
+                </div>
+                <a href="{{ url_for('rules_page') }}" class="btn btn-outline-slate btn-sm">Buka Tabel Lengkap</a>
+            </div>
+
+            <div class="bi-table-wrap">
+                <table class="bi-table">
+                    <thead>
+                        <tr>
+                            <th>Aturan (Antecedent &rarr; Consequent)</th>
+                            <th>Support</th>
+                            <th>Confidence</th>
+                            <th>Lift</th>
+                            <th>Asosiasi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="aprioriPreviewBody">
+                        {% if preview_rules %}
+                            {% for r in preview_rules %}
+                            <tr>
+                                <td class="fw-semibold">{{ r.antecedents }} &rarr; {{ r.consequents }}</td>
+                                <td>{{ r.support | fmt_pct }}</td>
+                                <td>{{ r.confidence | fmt_pct }}</td>
+                                <td class="fw-semibold">{{ r.lift | fmt_num }}</td>
+                                <td>
+                                    {% if r.association_type == 'Positif' %}
+                                        <span class="badge-soft-green">Positif</span>
+                                    {% elif r.association_type == 'Negatif' %}
+                                        <span class="badge-soft-amber">Negatif</span>
+                                    {% else %}
+                                        <span class="badge-soft-neutral">Netral</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">Belum ada association rule yang terbentuk.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

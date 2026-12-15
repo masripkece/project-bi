@@ -1,0 +1,821 @@
+support,itemsets,item_count
+0.23273333333333332,Cereal,1
+0.16793333333333332,Ice Cream,1
+0.16603333333333334,Chicken,1
+0.1658,Soda,1
+0.1653,Juice,1
+0.16526666666666667,Cheese,1
+0.16506666666666667,Soap,1
+0.16496666666666668,Beans,1
+0.16483333333333333,Orange,1
+0.1644,Sausage,1
+0.16393333333333332,Cookie,1
+0.16376666666666667,Yogurt,1
+0.1637,Chickpeas,1
+0.1636,Fish,1
+0.16346666666666668,Strawberry,1
+0.16336666666666666,Cola,1
+0.1631,Minced Meat,1
+0.16303333333333334,Banana,1
+0.16266666666666665,Milk,1
+0.16266666666666665,Rice,1
+0.16263333333333332,Flatbread with Meat,1
+0.1626,Dumpling,1
+0.16256666666666666,Dish Sponge,1
+0.16256666666666666,Tomato,1
+0.1624,Onion,1
+0.16236666666666666,Cracker,1
+0.16233333333333333,Bread,1
+0.1621,Egg,1
+0.16206666666666666,Potato,1
+0.16203333333333333,Butter,1
+0.16176666666666667,Shampoo,1
+0.1617,Chips,1
+0.1617,Lentil,1
+0.1612,Honey,1
+0.1608,Chocolate,1
+0.16046666666666667,Apple,1
+0.15996666666666667,Water,1
+0.15993333333333334,Cucumber,1
+0.15943333333333334,Pizza,1
+0.15736666666666665,Detergent,1
+0.09506666666666666,"Cereal, Milk",2
+0.039733333333333336,"Cereal, Cheese",2
+0.0394,"Cereal, Soda",2
+0.039233333333333335,"Cereal, Ice Cream",2
+0.038933333333333334,"Cereal, Chocolate",2
+0.0389,"Cereal, Juice",2
+0.038733333333333335,"Butter, Cereal",2
+0.03866666666666667,"Beans, Cereal",2
+0.0386,"Cereal, Cucumber",2
+0.038533333333333336,"Cereal, Fish",2
+0.03846666666666667,"Cereal, Orange",2
+0.03843333333333333,"Cereal, Onion",2
+0.0383,"Cereal, Tomato",2
+0.038233333333333334,"Cereal, Chips",2
+0.038233333333333334,"Cereal, Cookie",2
+0.03816666666666667,"Bread, Cereal",2
+0.038,"Cereal, Potato",2
+0.037866666666666667,"Cereal, Chicken",2
+0.037866666666666667,"Cereal, Cracker",2
+0.037866666666666667,"Cereal, Yogurt",2
+0.037866666666666667,"Cereal, Rice",2
+0.0377,"Cereal, Dumpling",2
+0.03763333333333333,"Cereal, Soap",2
+0.037566666666666665,"Cereal, Cola",2
+0.0374,"Cereal, Shampoo",2
+0.037366666666666666,"Cereal, Honey",2
+0.037366666666666666,"Banana, Cereal",2
+0.037366666666666666,"Cereal, Strawberry",2
+0.0373,"Cereal, Chickpeas",2
+0.03713333333333333,"Cereal, Lentil",2
+0.0371,"Cereal, Sausage",2
+0.037066666666666664,"Cereal, Egg",2
+0.0368,"Cereal, Flatbread with Meat",2
+0.0367,"Cereal, Water",2
+0.03663333333333333,"Cereal, Pizza",2
+0.0364,"Cereal, Dish Sponge",2
+0.0356,"Cereal, Minced Meat",2
+0.03556666666666667,"Cereal, Detergent",2
+0.0355,"Apple, Cereal",2
+0.029633333333333334,"Cheese, Ice Cream",2
+0.0291,"Cookie, Milk",2
+0.029066666666666668,"Cracker, Ice Cream",2
+0.028666666666666667,"Rice, Soda",2
+0.028666666666666667,"Ice Cream, Orange",2
+0.028633333333333334,"Cheese, Honey",2
+0.0286,"Orange, Soda",2
+0.0285,"Ice Cream, Tomato",2
+0.028466666666666668,"Minced Meat, Soda",2
+0.028366666666666665,"Banana, Beans",2
+0.028333333333333332,"Chicken, Fish",2
+0.028266666666666666,"Chicken, Egg",2
+0.028266666666666666,"Egg, Strawberry",2
+0.028233333333333333,"Ice Cream, Rice",2
+0.028233333333333333,"Chicken, Onion",2
+0.0282,"Lentil, Shampoo",2
+0.0282,"Apple, Chickpeas",2
+0.0282,"Chicken, Ice Cream",2
+0.028166666666666666,"Fish, Yogurt",2
+0.028166666666666666,"Ice Cream, Minced Meat",2
+0.0281,"Chickpeas, Yogurt",2
+0.0281,"Soap, Yogurt",2
+0.028066666666666667,"Chocolate, Soda",2
+0.028066666666666667,"Soda, Strawberry",2
+0.028066666666666667,"Bread, Cookie",2
+0.028,"Cheese, Dish Sponge",2
+0.028,"Chicken, Cola",2
+0.027966666666666667,"Cracker, Rice",2
+0.027966666666666667,"Ice Cream, Juice",2
+0.027966666666666667,"Fish, Soda",2
+0.027933333333333334,"Beans, Shampoo",2
+0.027933333333333334,"Beans, Minced Meat",2
+0.027933333333333334,"Shampoo, Soap",2
+0.027933333333333334,"Chickpeas, Juice",2
+0.027933333333333334,"Cracker, Juice",2
+0.027933333333333334,"Banana, Dumpling",2
+0.0279,"Chicken, Dish Sponge",2
+0.0279,"Dish Sponge, Soap",2
+0.0279,"Cola, Ice Cream",2
+0.0279,"Fish, Sausage",2
+0.0279,"Cola, Cookie",2
+0.027866666666666668,"Cola, Shampoo",2
+0.027866666666666668,"Ice Cream, Shampoo",2
+0.027866666666666668,"Butter, Juice",2
+0.027833333333333335,"Honey, Soap",2
+0.027833333333333335,"Dish Sponge, Ice Cream",2
+0.027833333333333335,"Beans, Lentil",2
+0.027833333333333335,"Cookie, Ice Cream",2
+0.027833333333333335,"Beans, Dumpling",2
+0.0278,"Dish Sponge, Shampoo",2
+0.0278,"Chocolate, Sausage",2
+0.027766666666666665,"Onion, Orange",2
+0.027766666666666665,"Sausage, Soap",2
+0.027766666666666665,"Dish Sponge, Honey",2
+0.027766666666666665,"Chickpeas, Ice Cream",2
+0.027766666666666665,"Egg, Soda",2
+0.027733333333333332,"Shampoo, Strawberry",2
+0.027733333333333332,"Chicken, Soda",2
+0.027733333333333332,"Beans, Soda",2
+0.027733333333333332,"Honey, Soda",2
+0.0277,"Beans, Flatbread with Meat",2
+0.0277,"Dish Sponge, Soda",2
+0.0277,"Juice, Soap",2
+0.027666666666666666,"Cheese, Lentil",2
+0.027633333333333333,"Chips, Cracker",2
+0.027633333333333333,"Juice, Sausage",2
+0.027633333333333333,"Banana, Cookie",2
+0.027633333333333333,"Cheese, Sausage",2
+0.0276,"Orange, Sausage",2
+0.0276,"Ice Cream, Onion",2
+0.027566666666666666,"Potato, Sausage",2
+0.027566666666666666,"Cookie, Minced Meat",2
+0.027566666666666666,"Cookie, Honey",2
+0.027566666666666666,"Lentil, Orange",2
+0.027566666666666666,"Cheese, Orange",2
+0.027533333333333333,"Ice Cream, Strawberry",2
+0.027533333333333333,"Ice Cream, Milk",2
+0.027533333333333333,"Chicken, Honey",2
+0.027533333333333333,"Cookie, Sausage",2
+0.027533333333333333,"Cheese, Milk",2
+0.027533333333333333,"Apple, Sausage",2
+0.027533333333333333,"Banana, Honey",2
+0.0275,"Ice Cream, Lentil",2
+0.0275,"Bread, Chicken",2
+0.0275,"Juice, Yogurt",2
+0.0275,"Flatbread with Meat, Onion",2
+0.0275,"Cola, Cracker",2
+0.0275,"Strawberry, Water",2
+0.0275,"Cheese, Shampoo",2
+0.0275,"Beans, Sausage",2
+0.027466666666666667,"Cheese, Juice",2
+0.027466666666666667,"Lentil, Potato",2
+0.027466666666666667,"Rice, Soap",2
+0.027466666666666667,"Fish, Soap",2
+0.027466666666666667,"Honey, Ice Cream",2
+0.027466666666666667,"Beans, Fish",2
+0.027433333333333334,"Butter, Flatbread with Meat",2
+0.027433333333333334,"Orange, Yogurt",2
+0.027433333333333334,"Cracker, Soap",2
+0.027433333333333334,"Chickpeas, Sausage",2
+0.027433333333333334,"Chickpeas, Rice",2
+0.0274,"Cheese, Chocolate",2
+0.0274,"Cracker, Onion",2
+0.0274,"Shampoo, Soda",2
+0.027366666666666668,"Soap, Water",2
+0.027366666666666668,"Chicken, Minced Meat",2
+0.027366666666666668,"Dish Sponge, Flatbread with Meat",2
+0.027366666666666668,"Beans, Orange",2
+0.027366666666666668,"Cookie, Orange",2
+0.027366666666666668,"Cheese, Soda",2
+0.027333333333333334,"Beans, Cookie",2
+0.027333333333333334,"Juice, Strawberry",2
+0.027333333333333334,"Apple, Cracker",2
+0.027333333333333334,"Cookie, Potato",2
+0.027333333333333334,"Cheese, Cucumber",2
+0.027333333333333334,"Sausage, Strawberry",2
+0.027333333333333334,"Beans, Butter",2
+0.027333333333333334,"Banana, Flatbread with Meat",2
+0.0273,"Dumpling, Minced Meat",2
+0.0273,"Pizza, Sausage",2
+0.0273,"Cookie, Dish Sponge",2
+0.0273,"Chicken, Chickpeas",2
+0.0273,"Chickpeas, Minced Meat",2
+0.0273,"Chicken, Shampoo",2
+0.0273,"Chicken, Cracker",2
+0.0273,"Potato, Yogurt",2
+0.027266666666666668,"Chicken, Tomato",2
+0.027266666666666668,"Chickpeas, Soap",2
+0.027266666666666668,"Chickpeas, Shampoo",2
+0.027266666666666668,"Cola, Flatbread with Meat",2
+0.027266666666666668,"Juice, Tomato",2
+0.027266666666666668,"Cola, Soda",2
+0.027266666666666668,"Cheese, Yogurt",2
+0.027266666666666668,"Cheese, Dumpling",2
+0.027266666666666668,"Cola, Sausage",2
+0.027266666666666668,"Chips, Rice",2
+0.02723333333333333,"Fish, Ice Cream",2
+0.02723333333333333,"Bread, Honey",2
+0.02723333333333333,"Milk, Soda",2
+0.02723333333333333,"Minced Meat, Strawberry",2
+0.02723333333333333,"Beans, Onion",2
+0.0272,"Orange, Shampoo",2
+0.0272,"Cracker, Minced Meat",2
+0.0272,"Milk, Shampoo",2
+0.0272,"Juice, Soda",2
+0.0272,"Cola, Tomato",2
+0.0272,"Beans, Ice Cream",2
+0.0272,"Flatbread with Meat, Milk",2
+0.0272,"Soap, Tomato",2
+0.027166666666666665,"Bread, Ice Cream",2
+0.027166666666666665,"Apple, Cheese",2
+0.027166666666666665,"Banana, Detergent",2
+0.027166666666666665,"Lentil, Yogurt",2
+0.027166666666666665,"Cheese, Minced Meat",2
+0.027166666666666665,"Butter, Fish",2
+0.027133333333333332,"Fish, Milk",2
+0.027133333333333332,"Bread, Chickpeas",2
+0.027133333333333332,"Flatbread with Meat, Orange",2
+0.027133333333333332,"Onion, Soap",2
+0.027133333333333332,"Chips, Soda",2
+0.027133333333333332,"Chickpeas, Dish Sponge",2
+0.027133333333333332,"Dish Sponge, Orange",2
+0.027133333333333332,"Cucumber, Soda",2
+0.027133333333333332,"Lentil, Minced Meat",2
+0.027133333333333332,"Cookie, Cracker",2
+0.027133333333333332,"Cola, Yogurt",2
+0.0271,"Banana, Minced Meat",2
+0.0271,"Fish, Water",2
+0.0271,"Ice Cream, Yogurt",2
+0.0271,"Chocolate, Strawberry",2
+0.0271,"Water, Yogurt",2
+0.027066666666666666,"Sausage, Tomato",2
+0.027066666666666666,"Apple, Ice Cream",2
+0.027066666666666666,"Milk, Tomato",2
+0.027066666666666666,"Cola, Soap",2
+0.027066666666666666,"Soap, Soda",2
+0.027066666666666666,"Flatbread with Meat, Juice",2
+0.027066666666666666,"Apple, Chicken",2
+0.027033333333333333,"Dumpling, Orange",2
+0.027033333333333333,"Potato, Soda",2
+0.027033333333333333,"Banana, Egg",2
+0.027033333333333333,"Minced Meat, Tomato",2
+0.027,"Beans, Egg",2
+0.027,"Cookie, Soda",2
+0.027,"Butter, Milk",2
+0.027,"Dumpling, Ice Cream",2
+0.027,"Chickpeas, Cola",2
+0.027,"Chips, Juice",2
+0.027,"Chocolate, Shampoo",2
+0.027,"Soda, Yogurt",2
+0.027,"Orange, Soap",2
+0.026966666666666667,"Flatbread with Meat, Shampoo",2
+0.026966666666666667,"Banana, Chicken",2
+0.026966666666666667,"Beans, Rice",2
+0.026966666666666667,"Bread, Cucumber",2
+0.026966666666666667,"Beans, Soap",2
+0.026966666666666667,"Egg, Ice Cream",2
+0.026933333333333333,"Cucumber, Soap",2
+0.026933333333333333,"Flatbread with Meat, Potato",2
+0.026933333333333333,"Orange, Strawberry",2
+0.026933333333333333,"Sausage, Yogurt",2
+0.026933333333333333,"Juice, Onion",2
+0.026933333333333333,"Beans, Cucumber",2
+0.026933333333333333,"Banana, Sausage",2
+0.026933333333333333,"Chicken, Chocolate",2
+0.026933333333333333,"Cheese, Water",2
+0.026933333333333333,"Banana, Soda",2
+0.026933333333333333,"Dish Sponge, Dumpling",2
+0.0269,"Banana, Cola",2
+0.0269,"Cracker, Fish",2
+0.0269,"Dumpling, Juice",2
+0.0269,"Ice Cream, Sausage",2
+0.0269,"Rice, Sausage",2
+0.0269,"Chocolate, Rice",2
+0.0269,"Chips, Chocolate",2
+0.0269,"Apple, Fish",2
+0.0269,"Cheese, Chickpeas",2
+0.0269,"Cookie, Juice",2
+0.026866666666666667,"Orange, Pizza",2
+0.026866666666666667,"Chickpeas, Lentil",2
+0.026866666666666667,"Chicken, Sausage",2
+0.026866666666666667,"Banana, Pizza",2
+0.026866666666666667,"Cheese, Chicken",2
+0.026866666666666667,"Lentil, Strawberry",2
+0.026866666666666667,"Lentil, Soap",2
+0.026866666666666667,"Cheese, Strawberry",2
+0.026866666666666667,"Cookie, Tomato",2
+0.026866666666666667,"Beans, Honey",2
+0.026866666666666667,"Banana, Milk",2
+0.026866666666666667,"Cola, Pizza",2
+0.026866666666666667,"Sausage, Water",2
+0.026866666666666667,"Pizza, Soap",2
+0.026866666666666667,"Honey, Onion",2
+0.026866666666666667,"Butter, Chickpeas",2
+0.026866666666666667,"Detergent, Soap",2
+0.026866666666666667,"Butter, Yogurt",2
+0.026866666666666667,"Bread, Rice",2
+0.026866666666666667,"Egg, Milk",2
+0.026866666666666667,"Beans, Strawberry",2
+0.026833333333333334,"Fish, Orange",2
+0.026833333333333334,"Rice, Tomato",2
+0.026833333333333334,"Honey, Minced Meat",2
+0.026833333333333334,"Chips, Dumpling",2
+0.026833333333333334,"Beans, Cheese",2
+0.026833333333333334,"Bread, Dumpling",2
+0.026833333333333334,"Butter, Ice Cream",2
+0.026833333333333334,"Cookie, Strawberry",2
+0.026833333333333334,"Chicken, Lentil",2
+0.0268,"Onion, Soda",2
+0.0268,"Bread, Cheese",2
+0.0268,"Dumpling, Rice",2
+0.0268,"Apple, Soda",2
+0.0268,"Flatbread with Meat, Sausage",2
+0.0268,"Cracker, Flatbread with Meat",2
+0.026766666666666668,"Butter, Minced Meat",2
+0.026766666666666668,"Dish Sponge, Sausage",2
+0.026766666666666668,"Apple, Soap",2
+0.026766666666666668,"Onion, Yogurt",2
+0.026766666666666668,"Cookie, Yogurt",2
+0.026766666666666668,"Dumpling, Honey",2
+0.026733333333333335,"Potato, Rice",2
+0.026733333333333335,"Bread, Cola",2
+0.026733333333333335,"Dumpling, Egg",2
+0.026733333333333335,"Cheese, Fish",2
+0.026733333333333335,"Banana, Chickpeas",2
+0.026733333333333335,"Chicken, Juice",2
+0.0267,"Bread, Onion",2
+0.0267,"Honey, Yogurt",2
+0.0267,"Honey, Shampoo",2
+0.0267,"Egg, Flatbread with Meat",2
+0.0267,"Chicken, Flatbread with Meat",2
+0.0267,"Juice, Water",2
+0.0267,"Lentil, Sausage",2
+0.0267,"Chicken, Rice",2
+0.0267,"Onion, Shampoo",2
+0.0267,"Onion, Strawberry",2
+0.0267,"Chocolate, Dumpling",2
+0.0267,"Banana, Orange",2
+0.02666666666666667,"Banana, Cracker",2
+0.02666666666666667,"Chips, Onion",2
+0.02666666666666667,"Chips, Sausage",2
+0.02666666666666667,"Chips, Ice Cream",2
+0.02666666666666667,"Chocolate, Minced Meat",2
+0.02666666666666667,"Chocolate, Cookie",2
+0.02666666666666667,"Cola, Dish Sponge",2
+0.02666666666666667,"Cola, Juice",2
+0.02666666666666667,"Cola, Orange",2
+0.02666666666666667,"Lentil, Tomato",2
+0.02666666666666667,"Chickpeas, Egg",2
+0.02666666666666667,"Cookie, Egg",2
+0.02666666666666667,"Bread, Milk",2
+0.02666666666666667,"Ice Cream, Soap",2
+0.02666666666666667,"Cucumber, Onion",2
+0.02666666666666667,"Banana, Butter",2
+0.02666666666666667,"Fish, Rice",2
+0.02666666666666667,"Cracker, Soda",2
+0.026633333333333332,"Bread, Strawberry",2
+0.026633333333333332,"Chicken, Cookie",2
+0.026633333333333332,"Cracker, Lentil",2
+0.026633333333333332,"Egg, Onion",2
+0.026633333333333332,"Flatbread with Meat, Lentil",2
+0.026633333333333332,"Cheese, Rice",2
+0.026633333333333332,"Dumpling, Yogurt",2
+0.026633333333333332,"Dish Sponge, Potato",2
+0.0266,"Chocolate, Juice",2
+0.0266,"Chicken, Yogurt",2
+0.0266,"Cola, Fish",2
+0.0266,"Chicken, Milk",2
+0.0266,"Dish Sponge, Egg",2
+0.0266,"Rice, Strawberry",2
+0.0266,"Apple, Flatbread with Meat",2
+0.0266,"Dish Sponge, Strawberry",2
+0.0266,"Cheese, Detergent",2
+0.0266,"Dumpling, Tomato",2
+0.0266,"Cheese, Cookie",2
+0.0266,"Fish, Potato",2
+0.0266,"Ice Cream, Soda",2
+0.0266,"Egg, Shampoo",2
+0.0266,"Cheese, Cola",2
+0.0266,"Cheese, Soap",2
+0.0266,"Cucumber, Orange",2
+0.0266,"Butter, Cookie",2
+0.026566666666666666,"Apple, Orange",2
+0.026566666666666666,"Cracker, Sausage",2
+0.026566666666666666,"Juice, Rice",2
+0.026566666666666666,"Chocolate, Orange",2
+0.026566666666666666,"Banana, Chips",2
+0.026566666666666666,"Banana, Strawberry",2
+0.026566666666666666,"Strawberry, Yogurt",2
+0.026566666666666666,"Bread, Sausage",2
+0.026566666666666666,"Shampoo, Yogurt",2
+0.026533333333333332,"Chicken, Strawberry",2
+0.026533333333333332,"Egg, Soap",2
+0.026533333333333332,"Pizza, Rice",2
+0.026533333333333332,"Chickpeas, Milk",2
+0.026533333333333332,"Orange, Rice",2
+0.0265,"Chickpeas, Fish",2
+0.0265,"Chickpeas, Soda",2
+0.0265,"Butter, Tomato",2
+0.0265,"Dish Sponge, Rice",2
+0.0265,"Butter, Orange",2
+0.0265,"Banana, Juice",2
+0.0265,"Chips, Shampoo",2
+0.026466666666666666,"Orange, Water",2
+0.026466666666666666,"Cola, Egg",2
+0.026466666666666666,"Chips, Tomato",2
+0.026466666666666666,"Chickpeas, Cucumber",2
+0.026466666666666666,"Cola, Dumpling",2
+0.026466666666666666,"Cookie, Onion",2
+0.026466666666666666,"Cucumber, Flatbread with Meat",2
+0.026466666666666666,"Butter, Onion",2
+0.026433333333333333,"Cucumber, Tomato",2
+0.026433333333333333,"Cucumber, Lentil",2
+0.026433333333333333,"Juice, Milk",2
+0.026433333333333333,"Flatbread with Meat, Ice Cream",2
+0.026433333333333333,"Cucumber, Water",2
+0.026433333333333333,"Chocolate, Flatbread with Meat",2
+0.0264,"Chickpeas, Chips",2
+0.0264,"Rice, Shampoo",2
+0.0264,"Banana, Dish Sponge",2
+0.0264,"Juice, Shampoo",2
+0.0264,"Banana, Fish",2
+0.0264,"Chickpeas, Pizza",2
+0.0264,"Butter, Soap",2
+0.0264,"Soda, Tomato",2
+0.0264,"Cookie, Shampoo",2
+0.0264,"Flatbread with Meat, Soda",2
+0.0264,"Cracker, Pizza",2
+0.0264,"Honey, Potato",2
+0.0264,"Fish, Strawberry",2
+0.0264,"Beans, Water",2
+0.0264,"Chips, Dish Sponge",2
+0.026366666666666667,"Cracker, Strawberry",2
+0.026366666666666667,"Pizza, Soda",2
+0.026366666666666667,"Butter, Chicken",2
+0.026366666666666667,"Egg, Tomato",2
+0.026366666666666667,"Banana, Ice Cream",2
+0.026366666666666667,"Chips, Honey",2
+0.026333333333333334,"Cucumber, Sausage",2
+0.026333333333333334,"Fish, Honey",2
+0.026333333333333334,"Flatbread with Meat, Water",2
+0.026333333333333334,"Chocolate, Dish Sponge",2
+0.026333333333333334,"Lentil, Pizza",2
+0.026333333333333334,"Potato, Strawberry",2
+0.026333333333333334,"Pizza, Yogurt",2
+0.026333333333333334,"Beans, Chickpeas",2
+0.026333333333333334,"Flatbread with Meat, Honey",2
+0.026333333333333334,"Apple, Honey",2
+0.026333333333333334,"Chickpeas, Chocolate",2
+0.026333333333333334,"Flatbread with Meat, Yogurt",2
+0.0263,"Beans, Potato",2
+0.0263,"Detergent, Dish Sponge",2
+0.0263,"Dish Sponge, Lentil",2
+0.0263,"Pizza, Tomato",2
+0.0263,"Pizza, Shampoo",2
+0.0263,"Chickpeas, Tomato",2
+0.0263,"Butter, Honey",2
+0.0263,"Cracker, Dumpling",2
+0.0263,"Milk, Onion",2
+0.0263,"Chocolate, Milk",2
+0.0263,"Cola, Detergent",2
+0.026266666666666667,"Cheese, Tomato",2
+0.026266666666666667,"Fish, Juice",2
+0.026266666666666667,"Apple, Juice",2
+0.026266666666666667,"Sausage, Shampoo",2
+0.026266666666666667,"Strawberry, Tomato",2
+0.026266666666666667,"Beans, Pizza",2
+0.026266666666666667,"Minced Meat, Rice",2
+0.026266666666666667,"Juice, Orange",2
+0.026266666666666667,"Flatbread with Meat, Tomato",2
+0.026266666666666667,"Cola, Water",2
+0.026266666666666667,"Bread, Fish",2
+0.026266666666666667,"Apple, Dumpling",2
+0.026233333333333334,"Shampoo, Tomato",2
+0.026233333333333334,"Apple, Yogurt",2
+0.026233333333333334,"Chicken, Cucumber",2
+0.026233333333333334,"Ice Cream, Water",2
+0.026233333333333334,"Ice Cream, Potato",2
+0.026233333333333334,"Banana, Yogurt",2
+0.026233333333333334,"Chips, Minced Meat",2
+0.026233333333333334,"Ice Cream, Pizza",2
+0.026233333333333334,"Chicken, Water",2
+0.026233333333333334,"Fish, Lentil",2
+0.026233333333333334,"Dumpling, Flatbread with Meat",2
+0.0262,"Bread, Shampoo",2
+0.0262,"Dish Sponge, Yogurt",2
+0.0262,"Cucumber, Shampoo",2
+0.0262,"Butter, Cheese",2
+0.0262,"Cracker, Yogurt",2
+0.0262,"Chips, Pizza",2
+0.0262,"Milk, Sausage",2
+0.0262,"Juice, Potato",2
+0.0262,"Onion, Potato",2
+0.0262,"Pizza, Water",2
+0.0262,"Bread, Chocolate",2
+0.0262,"Cookie, Soap",2
+0.0262,"Bread, Dish Sponge",2
+0.0262,"Cheese, Egg",2
+0.026166666666666668,"Onion, Pizza",2
+0.026166666666666668,"Cracker, Tomato",2
+0.026166666666666668,"Chickpeas, Water",2
+0.026166666666666668,"Chicken, Pizza",2
+0.026166666666666668,"Apple, Chocolate",2
+0.026166666666666668,"Minced Meat, Orange",2
+0.026166666666666668,"Dish Sponge, Tomato",2
+0.026166666666666668,"Apple, Detergent",2
+0.026166666666666668,"Dumpling, Potato",2
+0.026166666666666668,"Cucumber, Milk",2
+0.026166666666666668,"Bread, Egg",2
+0.026133333333333335,"Chips, Cookie",2
+0.026133333333333335,"Chicken, Chips",2
+0.026133333333333335,"Detergent, Ice Cream",2
+0.026133333333333335,"Chips, Flatbread with Meat",2
+0.026133333333333335,"Milk, Yogurt",2
+0.026133333333333335,"Minced Meat, Sausage",2
+0.026133333333333335,"Cola, Honey",2
+0.026133333333333335,"Potato, Shampoo",2
+0.026133333333333335,"Egg, Yogurt",2
+0.026133333333333335,"Chocolate, Potato",2
+0.026133333333333335,"Milk, Orange",2
+0.026133333333333335,"Dumpling, Soap",2
+0.026133333333333335,"Butter, Egg",2
+0.026133333333333335,"Cracker, Water",2
+0.0261,"Beans, Dish Sponge",2
+0.0261,"Chocolate, Fish",2
+0.0261,"Apple, Banana",2
+0.0261,"Chips, Orange",2
+0.0261,"Milk, Soap",2
+0.0261,"Milk, Potato",2
+0.0261,"Butter, Dish Sponge",2
+0.0261,"Cracker, Shampoo",2
+0.0261,"Cheese, Onion",2
+0.0261,"Chickpeas, Cookie",2
+0.0261,"Fish, Minced Meat",2
+0.0261,"Detergent, Minced Meat",2
+0.0261,"Apple, Shampoo",2
+0.026066666666666665,"Bread, Juice",2
+0.026066666666666665,"Beans, Cola",2
+0.026066666666666665,"Banana, Cheese",2
+0.026066666666666665,"Chickpeas, Orange",2
+0.026066666666666665,"Fish, Shampoo",2
+0.026066666666666665,"Butter, Chips",2
+0.026033333333333332,"Cheese, Flatbread with Meat",2
+0.026033333333333332,"Bread, Pizza",2
+0.026033333333333332,"Cola, Strawberry",2
+0.026033333333333332,"Chips, Lentil",2
+0.026033333333333332,"Milk, Rice",2
+0.026033333333333332,"Flatbread with Meat, Soap",2
+0.026033333333333332,"Apple, Rice",2
+0.026033333333333332,"Egg, Lentil",2
+0.026,"Cheese, Chips",2
+0.026,"Dumpling, Shampoo",2
+0.026,"Butter, Shampoo",2
+0.026,"Honey, Tomato",2
+0.026,"Banana, Bread",2
+0.026,"Butter, Sausage",2
+0.026,"Chickpeas, Flatbread with Meat",2
+0.025966666666666666,"Egg, Water",2
+0.025966666666666666,"Chocolate, Cola",2
+0.025966666666666666,"Chips, Cucumber",2
+0.025966666666666666,"Apple, Minced Meat",2
+0.025966666666666666,"Sausage, Soda",2
+0.025966666666666666,"Bread, Minced Meat",2
+0.025966666666666666,"Cookie, Dumpling",2
+0.025966666666666666,"Bread, Cracker",2
+0.025966666666666666,"Cucumber, Egg",2
+0.025966666666666666,"Detergent, Sausage",2
+0.025966666666666666,"Bread, Orange",2
+0.025966666666666666,"Cola, Onion",2
+0.025966666666666666,"Beans, Chocolate",2
+0.025966666666666666,"Cracker, Potato",2
+0.025966666666666666,"Cracker, Orange",2
+0.025933333333333333,"Chicken, Dumpling",2
+0.025933333333333333,"Apple, Cookie",2
+0.025933333333333333,"Butter, Cola",2
+0.025933333333333333,"Banana, Soap",2
+0.025933333333333333,"Minced Meat, Onion",2
+0.025933333333333333,"Minced Meat, Yogurt",2
+0.025933333333333333,"Cracker, Egg",2
+0.025933333333333333,"Flatbread with Meat, Minced Meat",2
+0.025933333333333333,"Cola, Milk",2
+0.025933333333333333,"Juice, Lentil",2
+0.0259,"Apple, Beans",2
+0.0259,"Chips, Strawberry",2
+0.0259,"Juice, Pizza",2
+0.0259,"Beans, Bread",2
+0.0259,"Chickpeas, Strawberry",2
+0.0259,"Apple, Dish Sponge",2
+0.0259,"Chickpeas, Onion",2
+0.0259,"Cookie, Detergent",2
+0.0259,"Dish Sponge, Minced Meat",2
+0.0259,"Cookie, Lentil",2
+0.0259,"Cracker, Dish Sponge",2
+0.0259,"Apple, Potato",2
+0.025866666666666666,"Dumpling, Fish",2
+0.025866666666666666,"Cola, Rice",2
+0.025866666666666666,"Cola, Lentil",2
+0.025866666666666666,"Detergent, Onion",2
+0.025866666666666666,"Dumpling, Sausage",2
+0.025866666666666666,"Cucumber, Minced Meat",2
+0.025866666666666666,"Cucumber, Honey",2
+0.025866666666666666,"Banana, Lentil",2
+0.025833333333333333,"Cucumber, Ice Cream",2
+0.025833333333333333,"Banana, Potato",2
+0.025833333333333333,"Banana, Rice",2
+0.025833333333333333,"Bread, Potato",2
+0.025833333333333333,"Cucumber, Dish Sponge",2
+0.025833333333333333,"Cracker, Honey",2
+0.025833333333333333,"Egg, Minced Meat",2
+0.025833333333333333,"Dish Sponge, Onion",2
+0.025833333333333333,"Detergent, Yogurt",2
+0.025833333333333333,"Beans, Detergent",2
+0.025833333333333333,"Chicken, Orange",2
+0.025833333333333333,"Cookie, Cucumber",2
+0.025833333333333333,"Banana, Chocolate",2
+0.0258,"Lentil, Rice",2
+0.0258,"Beans, Cracker",2
+0.0258,"Minced Meat, Soap",2
+0.0258,"Cucumber, Juice",2
+0.0258,"Cucumber, Rice",2
+0.0258,"Chocolate, Cucumber",2
+0.0258,"Pizza, Strawberry",2
+0.0258,"Orange, Tomato",2
+0.0258,"Banana, Onion",2
+0.0258,"Dumpling, Pizza",2
+0.0258,"Cucumber, Dumpling",2
+0.0258,"Flatbread with Meat, Strawberry",2
+0.0258,"Cookie, Flatbread with Meat",2
+0.0258,"Beans, Yogurt",2
+0.0258,"Banana, Shampoo",2
+0.025766666666666667,"Onion, Water",2
+0.025766666666666667,"Soap, Strawberry",2
+0.025766666666666667,"Egg, Juice",2
+0.025766666666666667,"Fish, Pizza",2
+0.025766666666666667,"Chickpeas, Detergent",2
+0.025766666666666667,"Beans, Chips",2
+0.025766666666666667,"Chips, Milk",2
+0.025766666666666667,"Fish, Tomato",2
+0.025766666666666667,"Honey, Pizza",2
+0.025766666666666667,"Detergent, Egg",2
+0.025733333333333334,"Milk, Water",2
+0.025733333333333334,"Cola, Cucumber",2
+0.025733333333333334,"Butter, Cracker",2
+0.025733333333333334,"Bread, Yogurt",2
+0.025733333333333334,"Cheese, Cracker",2
+0.025733333333333334,"Beans, Juice",2
+0.025733333333333334,"Butter, Detergent",2
+0.025733333333333334,"Honey, Rice",2
+0.025733333333333334,"Beans, Chicken",2
+0.0257,"Bread, Butter",2
+0.0257,"Chickpeas, Potato",2
+0.0257,"Onion, Tomato",2
+0.0257,"Chips, Egg",2
+0.0257,"Honey, Water",2
+0.0257,"Detergent, Soda",2
+0.0257,"Cola, Minced Meat",2
+0.0257,"Honey, Sausage",2
+0.025666666666666667,"Egg, Pizza",2
+0.025666666666666667,"Egg, Orange",2
+0.025666666666666667,"Bread, Flatbread with Meat",2
+0.025666666666666667,"Dumpling, Lentil",2
+0.025666666666666667,"Apple, Cola",2
+0.025666666666666667,"Bread, Water",2
+0.025666666666666667,"Dumpling, Strawberry",2
+0.025666666666666667,"Beans, Milk",2
+0.025633333333333334,"Detergent, Dumpling",2
+0.025633333333333334,"Milk, Minced Meat",2
+0.025633333333333334,"Juice, Minced Meat",2
+0.025633333333333334,"Dumpling, Milk",2
+0.025633333333333334,"Chocolate, Pizza",2
+0.025633333333333334,"Dumpling, Soda",2
+0.0256,"Minced Meat, Potato",2
+0.0256,"Chips, Fish",2
+0.0256,"Cookie, Fish",2
+0.0256,"Butter, Dumpling",2
+0.0256,"Cookie, Rice",2
+0.0256,"Dish Sponge, Fish",2
+0.0256,"Egg, Fish",2
+0.0256,"Chips, Soap",2
+0.0256,"Detergent, Strawberry",2
+0.025566666666666668,"Detergent, Tomato",2
+0.025566666666666668,"Detergent, Honey",2
+0.025566666666666668,"Honey, Milk",2
+0.025566666666666668,"Chocolate, Soap",2
+0.025566666666666668,"Bread, Soda",2
+0.025533333333333335,"Apple, Pizza",2
+0.025533333333333335,"Apple, Milk",2
+0.025533333333333335,"Cucumber, Potato",2
+0.025533333333333335,"Apple, Butter",2
+0.025533333333333335,"Bread, Lentil",2
+0.025533333333333335,"Potato, Soap",2
+0.0255,"Cheese, Pizza",2
+0.0255,"Butter, Lentil",2
+0.0255,"Chocolate, Honey",2
+0.0255,"Apple, Cucumber",2
+0.0255,"Apple, Lentil",2
+0.0255,"Rice, Yogurt",2
+0.0255,"Dish Sponge, Pizza",2
+0.0255,"Bread, Chips",2
+0.025466666666666665,"Minced Meat, Pizza",2
+0.025466666666666665,"Apple, Tomato",2
+0.025466666666666665,"Chicken, Detergent",2
+0.025466666666666665,"Bread, Soap",2
+0.025433333333333332,"Honey, Orange",2
+0.025433333333333332,"Chickpeas, Honey",2
+0.0254,"Chocolate, Cracker",2
+0.0254,"Chicken, Soap",2
+0.0254,"Honey, Lentil",2
+0.0254,"Fish, Flatbread with Meat",2
+0.0254,"Butter, Pizza",2
+0.025366666666666666,"Butter, Cucumber",2
+0.025366666666666666,"Detergent, Shampoo",2
+0.025366666666666666,"Dumpling, Water",2
+0.025333333333333333,"Cracker, Detergent",2
+0.025333333333333333,"Detergent, Juice",2
+0.025333333333333333,"Banana, Cucumber",2
+0.025333333333333333,"Cracker, Cucumber",2
+0.025333333333333333,"Tomato, Water",2
+0.025333333333333333,"Cucumber, Yogurt",2
+0.025333333333333333,"Orange, Potato",2
+0.0253,"Chips, Water",2
+0.0253,"Detergent, Milk",2
+0.0253,"Milk, Strawberry",2
+0.0253,"Apple, Egg",2
+0.0253,"Chocolate, Ice Cream",2
+0.0253,"Egg, Sausage",2
+0.0253,"Lentil, Milk",2
+0.0253,"Chickpeas, Cracker",2
+0.025266666666666666,"Chocolate, Tomato",2
+0.025266666666666666,"Banana, Water",2
+0.025266666666666666,"Detergent, Rice",2
+0.025233333333333333,"Dumpling, Onion",2
+0.025233333333333333,"Butter, Soda",2
+0.025233333333333333,"Detergent, Potato",2
+0.025233333333333333,"Chips, Cola",2
+0.025233333333333333,"Chips, Detergent",2
+0.0252,"Egg, Rice",2
+0.0252,"Chips, Potato",2
+0.025166666666666667,"Chips, Yogurt",2
+0.025166666666666667,"Lentil, Soda",2
+0.025166666666666667,"Cheese, Potato",2
+0.025166666666666667,"Bread, Tomato",2
+0.025166666666666667,"Detergent, Fish",2
+0.025166666666666667,"Lentil, Water",2
+0.025133333333333334,"Egg, Honey",2
+0.025133333333333334,"Milk, Pizza",2
+0.025133333333333334,"Lentil, Onion",2
+0.025133333333333334,"Cracker, Milk",2
+0.025133333333333334,"Butter, Water",2
+0.0251,"Rice, Water",2
+0.0251,"Butter, Chocolate",2
+0.0251,"Honey, Strawberry",2
+0.025066666666666668,"Cucumber, Pizza",2
+0.025033333333333335,"Cookie, Water",2
+0.025,"Shampoo, Water",2
+0.025,"Soda, Water",2
+0.025,"Cola, Potato",2
+0.025,"Chicken, Potato",2
+0.024966666666666668,"Dish Sponge, Juice",2
+0.024966666666666668,"Chocolate, Lentil",2
+0.024966666666666668,"Tomato, Yogurt",2
+0.02493333333333333,"Detergent, Flatbread with Meat",2
+0.02493333333333333,"Onion, Sausage",2
+0.02493333333333333,"Chickpeas, Dumpling",2
+0.0249,"Apple, Onion",2
+0.0249,"Beans, Tomato",2
+0.024866666666666665,"Detergent, Lentil",2
+0.024866666666666665,"Pizza, Potato",2
+0.024833333333333332,"Apple, Bread",2
+0.024833333333333332,"Butter, Rice",2
+0.0248,"Apple, Strawberry",2
+0.0248,"Chocolate, Egg",2
+0.024766666666666666,"Cucumber, Detergent",2
+0.024766666666666666,"Chocolate, Yogurt",2
+0.024766666666666666,"Minced Meat, Water",2
+0.0247,"Flatbread with Meat, Rice",2
+0.024666666666666667,"Chocolate, Detergent",2
+0.024666666666666667,"Fish, Onion",2
+0.024666666666666667,"Flatbread with Meat, Pizza",2
+0.024633333333333333,"Banana, Tomato",2
+0.0246,"Egg, Potato",2
+0.0246,"Butter, Strawberry",2
+0.024566666666666667,"Apple, Water",2
+0.024566666666666667,"Butter, Potato",2
+0.024566666666666667,"Honey, Juice",2
+0.024533333333333334,"Dish Sponge, Milk",2
+0.024533333333333334,"Detergent, Orange",2
+0.024533333333333334,"Cucumber, Fish",2
+0.024466666666666668,"Cucumber, Strawberry",2
+0.024433333333333335,"Potato, Tomato",2
+0.024366666666666665,"Chocolate, Onion",2
+0.024333333333333332,"Dish Sponge, Water",2
+0.0243,"Potato, Water",2
+0.024266666666666666,"Onion, Rice",2
+0.024133333333333333,"Cookie, Pizza",2
+0.0241,"Apple, Chips",2
+0.024066666666666667,"Bread, Detergent",2
+0.023833333333333335,"Minced Meat, Shampoo",2
+0.023766666666666665,"Chocolate, Water",2
+0.023766666666666665,"Detergent, Pizza",2
+0.023633333333333333,"Detergent, Water",2

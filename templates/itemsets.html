@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bi-card">
+    <div class="bi-card-header">
+        <div>
+            <h2 class="bi-card-title">Daftar Frequent Itemsets</h2>
+            <p id="itemsetsCountInfo" class="bi-card-subtitle">
+                Total {{ stats.total_itemsets | fmt_int }} kombinasi produk berdasarkan peringkat Support
+            </p>
+        </div>
+        <a href="{{ url_for('export_itemsets') }}" class="btn btn-indigo btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+        </a>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-12 col-md-7">
+            <label for="itemsetSearchInput" class="form-label small fw-semibold text-muted mb-1">Cari Nama Produk dalam Kombinasi</label>
+            <input id="itemsetSearchInput" type="text" class="form-control" placeholder="Contoh: Cereal, Milk, Ice Cream...">
+        </div>
+        <div class="col-12 col-md-5">
+            <label for="itemsetSizeFilter" class="form-label small fw-semibold text-muted mb-1">Filter Jumlah Item</label>
+            <select id="itemsetSizeFilter" class="form-select">
+                <option value="all">Semua Jumlah Item</option>
+                <option value="1">1 Item (Produk Tunggal)</option>
+                <option value="2">2 Item (Pasangan Produk)</option>
+                <option value="3">3 Item</option>
+                <option value="3plus">3+ Item</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="bi-table-wrap">
+        <table class="bi-table">
+            <thead>
+                <tr>
+                    <th style="width: 90px;">Peringkat</th>
+                    <th>Kombinasi Produk</th>
+                    <th style="width: 140px;">Jumlah Item</th>
+                    <th style="width: 210px;">Nilai Support</th>
+                </tr>
+            </thead>
+            <tbody id="itemsetsTableBody">
+                {% if initial_itemsets.available and initial_itemsets['items'] %}
+                    {% for row in initial_itemsets['items'] %}
+                    <tr>
+                        <td class="fw-bold">#{{ row.rank }}</td>
+                        <td>
+                            {% for p in row.products %}
+                                <span class="product-pill">{{ p }}</span>
+                            {% endfor %}
+                        </td>
+                        <td><span class="badge-soft-indigo">{{ row.item_count }} Item</span></td>
+                        <td>
+                            <span class="fw-semibold">{{ row.support | fmt_pct }}</span>
+                            <span class="text-muted small ms-1">({{ "%.4f"|format(row.support) }})</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">Data frequent itemsets belum tersedia.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="itemsetsPagination" class="d-flex justify-content-end mt-3"></div>
+</div>
+{% endblock %}

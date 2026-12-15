@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Export & Print Actions -->
+<div class="bi-card mb-4 no-print">
+    <div class="bi-card-header mb-2">
+        <div>
+            <h2 class="bi-card-title">Ekspor Data &amp; Cetak Laporan</h2>
+            <p class="bi-card-subtitle">Unduh hasil analisis aktual dalam format CSV atau cetak ringkasan laporan eksekutif</p>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('export_itemsets') }}" class="btn btn-indigo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Frequent Itemsets CSV</span>
+        </a>
+        <a href="{{ url_for('export_rules') }}" class="btn btn-indigo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Association Rules CSV</span>
+        </a>
+        <a href="{{ url_for('export_summary') }}" class="btn btn-outline-slate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Export Ringkasan Analisis CSV</span>
+        </a>
+        <button type="button" class="btn btn-outline-slate ms-auto" onclick="window.print()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Cetak Laporan Analisis</span>
+        </button>
+    </div>
+</div>
+
+<!-- Printable Executive Report -->
+<div class="bi-card mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 pb-3 mb-3 border-bottom">
+        <div>
+            <div class="small text-uppercase fw-semibold text-muted">Laporan Business Intelligence</div>
+            <h2 class="fs-4 fw-bold text-dark mb-1">Market Basket Analysis &ndash; Algoritma Apriori</h2>
+            <div class="small text-muted">Sumber Transaksi: {{ stats.transaction_source }}</div>
+        </div>
+        <div class="text-end small text-muted">
+            <div>Pembaruan Analisis: <strong>{{ stats.analysis_meta.last_run_at or 'Belum tersedia' }}</strong></div>
+            <div>Periode Data: <strong>{{ stats.date_min or 'Belum tersedia' }}{% if stats.date_max %} s/d {{ stats.date_max }}{% endif %}</strong></div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Transaksi</div>
+                <div class="fw-bold fs-6">{{ stats.total_transactions | fmt_int }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Pelanggan</div>
+                <div class="fw-bold fs-6">{{ stats.total_customers | fmt_int }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Produk Unik</div>
+                <div class="fw-bold fs-6">{{ stats.total_products | fmt_int }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Itemsets</div>
+                <div class="fw-bold fs-6">{{ stats.total_itemsets | fmt_int }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Rules</div>
+                <div class="fw-bold fs-6 text-success">{{ stats.total_rules | fmt_int }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="p-3 rounded-3 bg-light border">
+                <div class="small text-muted">Min. Support</div>
+                <div class="fw-bold fs-6">
+                    {% if stats.analysis_meta.min_support is not none %}
+                        {{ stats.analysis_meta.min_support | fmt_pct }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Rules in Report -->
+    <h3 class="h6 fw-bold mb-2">Ringkasan Association Rules</h3>
+    <div class="bi-table-wrap mb-4">
+        <table class="bi-table">
+            <thead>
+                <tr>
+                    <th>Antecedents</th>
+                    <th>Consequents</th>
+                    <th>Support</th>
+                    <th>Confidence</th>
+                    <th>Lift</th>
+                    <th>Asosiasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if top_rules.available and top_rules['items'] %}
+                    {% for r in top_rules['items'] %}
+                    <tr>
+                        <td class="fw-medium">{{ r.antecedents }}</td>
+                        <td class="fw-medium">{{ r.consequents }}</td>
+                        <td>{{ r.support | fmt_pct }}</td>
+                        <td>{{ r.confidence | fmt_pct }}</td>
+                        <td class="fw-bold">{{ r.lift | fmt_num }}</td>
+                        <td>{{ r.association_type }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-3 text-muted">Belum ada association rules.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Top Multi-item Frequent Itemsets -->
+    <h3 class="h6 fw-bold mb-2">Top 10 Kombinasi 2-Item Berdasarkan Support</h3>
+    <div class="bi-table-wrap mb-4">
+        <table class="bi-table">
+            <thead>
+                <tr>
+                    <th>Peringkat</th>
+                    <th>Kombinasi Produk</th>
+                    <th>Jumlah Item</th>
+                    <th>Support</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if top_itemsets.available and top_itemsets['items'] %}
+                    {% for item in top_itemsets['items'] %}
+                    <tr>
+                        <td>#{{ item.rank }}</td>
+                        <td>{{ item.itemsets }}</td>
+                        <td>{{ item.item_count }}</td>
+                        <td>{{ item.support | fmt_pct }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-3 text-muted">Belum ada kombinasi itemsets 2-item.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if recommendations %}
+    <h3 class="h6 fw-bold mb-2">Ringkasan Rekomendasi Bisnis</h3>
+    <div class="row g-3">
+        {% for rec in recommendations %}
+        <div class="col-12 col-md-6">
+            <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark mb-1">{{ rec.main_product }} &rarr; {{ rec.related_product }}</div>
+                <div class="small text-muted mb-2">
+                    Support {{ rec.support | fmt_pct }} &middot; Confidence {{ rec.confidence | fmt_pct }} &middot; Lift {{ rec.lift | fmt_num }}
+                </div>
+                <div class="small text-secondary">{{ rec.strategies.bundling }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
