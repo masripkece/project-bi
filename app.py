@@ -86,21 +86,27 @@ def create_app() -> Flask:
             stats = engine.get_overview_stats()
             top_products = engine.get_top_products(limit=10)
             daily_trend = engine.get_daily_trend()
+            cooccurrence = engine.get_cooccurrence_matrix(top_n=12)
+            rules_df = engine.association_rules_df.copy()
 
         charts_bundle = render_charts(
             {
-                "trend_chart": build_daily_trend_chart(daily_trend, height=240, stretch_both=True),
-                "top_products_chart": build_top_products_chart(top_products, height=240, stretch_both=True),
+                "trend_chart": build_daily_trend_chart(daily_trend, height=310, show_title=False),
+                "top_products_chart": build_top_products_chart(top_products, height=310, show_title=False),
+                "scatter_chart": build_support_confidence_scatter(rules_df, height=310, show_title=False),
+                "lift_chart": build_top_rules_lift_chart(rules_df, limit=10, height=310, show_title=False),
+                "heatmap_chart": build_cooccurrence_heatmap(cooccurrence, height=410, show_title=False),
             }
         )
         return render_template(
             template_name,
             active_page="dashboard",
             page_title="Dashboard Overview",
-            page_subtitle="Ringkasan performa transaksi dan hasil Association Rule Mining",
+            page_subtitle="Ringkasan performa transaksi, hasil Apriori, dan visualisasi interaktif",
             stats=stats,
             top_products=top_products,
             daily_trend=daily_trend,
+            cooccurrence=cooccurrence,
             bokeh_js=get_bokeh_resources(),
             chart_script=charts_bundle.get("__script__", ""),
             chart_divs=charts_bundle.get("divs", {}),
@@ -179,11 +185,11 @@ def create_app() -> Flask:
 
         charts_bundle = render_charts(
             {
-                "top_products_chart": build_top_products_chart(top_products, height=340),
-                "scatter_chart": build_support_confidence_scatter(rules_df, height=340),
-                "lift_chart": build_top_rules_lift_chart(rules_df, limit=12, height=340),
-                "trend_chart": build_daily_trend_chart(daily_trend, height=340),
-                "heatmap_chart": build_cooccurrence_heatmap(cooccurrence, height=440),
+                "top_products_chart": build_top_products_chart(top_products, height=340, show_title=False),
+                "scatter_chart": build_support_confidence_scatter(rules_df, height=340, show_title=False),
+                "lift_chart": build_top_rules_lift_chart(rules_df, limit=12, height=340, show_title=False),
+                "trend_chart": build_daily_trend_chart(daily_trend, height=340, show_title=False),
+                "heatmap_chart": build_cooccurrence_heatmap(cooccurrence, height=440, show_title=False),
             }
         )
         return render_template(

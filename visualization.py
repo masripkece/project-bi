@@ -72,7 +72,10 @@ def get_bokeh_resources() -> str:
 
 
 def build_top_products_chart(
-    top_data: dict[str, Any], height: int = 340, stretch_both: bool = False
+    top_data: dict[str, Any],
+    height: int = 320,
+    stretch_both: bool = False,
+    show_title: bool = True,
 ):
     """1. Bar Chart: Top 10 produk paling sering dibeli."""
     if not top_data.get("available") or not top_data.get("items"):
@@ -101,6 +104,7 @@ def build_top_products_chart(
     }
     if not stretch_both:
         fig_kwargs["height"] = height
+    if show_title and not stretch_both:
         fig_kwargs["title"] = "Top 10 Produk Paling Sering Dibeli"
 
     p = figure(**fig_kwargs)
@@ -131,7 +135,10 @@ def build_top_products_chart(
 
 
 def build_daily_trend_chart(
-    trend_data: dict[str, Any], height: int = 340, stretch_both: bool = False
+    trend_data: dict[str, Any],
+    height: int = 320,
+    stretch_both: bool = False,
+    show_title: bool = True,
 ):
     """4. Line Chart: Tren transaksi berdasarkan tanggal."""
     if not trend_data.get("available") or not trend_data.get("items"):
@@ -154,6 +161,7 @@ def build_daily_trend_chart(
     }
     if not stretch_both:
         fig_kwargs["height"] = height
+    if show_title and not stretch_both:
         fig_kwargs["title"] = "Tren Jumlah Transaksi Harian"
 
     p = figure(**fig_kwargs)
@@ -197,7 +205,9 @@ def build_daily_trend_chart(
     return _apply_clean_style(p)
 
 
-def build_support_confidence_scatter(rules_df, height: int = 360):
+def build_support_confidence_scatter(
+    rules_df, height: int = 320, show_title: bool = True
+):
     """2. Scatter Plot: Hubungan Support dan Confidence."""
     if rules_df is None or rules_df.empty:
         return None
@@ -228,12 +238,15 @@ def build_support_confidence_scatter(rules_df, height: int = 360):
         }
     )
 
-    p = figure(
-        height=height,
-        sizing_mode="stretch_width",
-        title="Hubungan Support vs Confidence (Ukuran & Warna = Lift)",
-        tools="pan,wheel_zoom,box_zoom,reset,save",
-    )
+    fig_kwargs: dict[str, Any] = {
+        "height": height,
+        "sizing_mode": "stretch_width",
+        "tools": "pan,wheel_zoom,box_zoom,reset,save",
+    }
+    if show_title:
+        fig_kwargs["title"] = "Hubungan Support vs Confidence (Ukuran & Warna = Lift)"
+
+    p = figure(**fig_kwargs)
     p.scatter(
         x="support_pct",
         y="confidence_pct",
@@ -262,7 +275,9 @@ def build_support_confidence_scatter(rules_df, height: int = 360):
     return _apply_clean_style(p)
 
 
-def build_top_rules_lift_chart(rules_df, limit: int = 12, height: int = 360):
+def build_top_rules_lift_chart(
+    rules_df, limit: int = 12, height: int = 320, show_title: bool = True
+):
     """3. Horizontal Bar Chart: Top Association Rules berdasarkan Lift."""
     if rules_df is None or rules_df.empty:
         return None
@@ -289,17 +304,21 @@ def build_top_rules_lift_chart(rules_df, limit: int = 12, height: int = 360):
         }
     )
 
-    p = figure(
-        y_range=labels,
-        height=height,
-        sizing_mode="stretch_width",
-        title="Top Association Rules Berdasarkan Lift",
-        tools="pan,box_zoom,reset,save",
-    )
+    fig_kwargs: dict[str, Any] = {
+        "y_range": labels,
+        "height": height,
+        "sizing_mode": "stretch_width",
+        "tools": "pan,box_zoom,reset,save",
+    }
+    if show_title:
+        fig_kwargs["title"] = "Top Association Rules Berdasarkan Lift"
+
+    p = figure(**fig_kwargs)
+    bar_height = 0.36 if len(top_df) <= 3 else 0.55
     p.hbar(
         y="rule",
         right="lift",
-        height=0.55,
+        height=bar_height,
         source=source,
         fill_color="color",
         line_color="color",
@@ -329,7 +348,9 @@ def build_top_rules_lift_chart(rules_df, limit: int = 12, height: int = 360):
     return _apply_clean_style(p)
 
 
-def build_cooccurrence_heatmap(matrix_data: dict[str, Any], height: int = 430):
+def build_cooccurrence_heatmap(
+    matrix_data: dict[str, Any], height: int = 420, show_title: bool = True
+):
     """5. Heatmap: Hubungan frekuensi kemunculan pasangan produk."""
     if not matrix_data.get("available") or not matrix_data.get("cells"):
         return None
@@ -360,19 +381,22 @@ def build_cooccurrence_heatmap(matrix_data: dict[str, Any], height: int = 430):
     ]
     mapper = LinearColorMapper(palette=palette, low=0, high=max(max_val, 1.0))
 
-    p = figure(
-        x_range=products,
-        y_range=list(reversed(products)),
-        height=height,
-        sizing_mode="stretch_width",
-        title="Heatmap Ko-okurensi Pasangan Produk (Support %)",
-        tools="hover,save,reset",
-        tooltips=[
+    fig_kwargs: dict[str, Any] = {
+        "x_range": products,
+        "y_range": list(reversed(products)),
+        "height": height,
+        "sizing_mode": "stretch_width",
+        "tools": "hover,save,reset",
+        "tooltips": [
             ("Produk X", "@x"),
             ("Produk Y", "@y"),
             ("Support Bersama", "@support_pct{0.00}%"),
         ],
-    )
+    }
+    if show_title:
+        fig_kwargs["title"] = "Heatmap Ko-okurensi Pasangan Produk (Support %)"
+
+    p = figure(**fig_kwargs)
     p.rect(
         x="x",
         y="y",

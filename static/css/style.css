@@ -586,122 +586,35 @@ body {
     display: flex;
 }
 
+/* Section Divider Header */
+.section-divider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.25rem;
+}
+
+.section-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.section-subheading {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.15rem 0 0;
+}
+
 /* Bokeh container */
 .bokeh-host {
     width: 100%;
     min-height: 280px;
     overflow: hidden;
-}
-
-/* Single-Screen Dashboard Overview (Desktop >= 992px) */
-@media (min-width: 992px) {
-    body.dashboard-single-screen {
-        overflow: hidden;
-        height: 100vh;
-    }
-
-    body.dashboard-single-screen .app-shell,
-    body.dashboard-single-screen .app-main {
-        height: 100vh;
-    }
-
-    body.dashboard-single-screen .app-header {
-        height: 60px;
-        flex-shrink: 0;
-    }
-
-    body.dashboard-single-screen .app-content {
-        padding: 0.85rem 1.4rem;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-    }
-
-    body.dashboard-single-screen .dash-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        height: 100%;
-        min-height: 0;
-    }
-
-    body.dashboard-single-screen .dash-kpi-row,
-    body.dashboard-single-screen .dash-bottom-row {
-        flex-shrink: 0;
-    }
-
-    body.dashboard-single-screen .dash-kpi-card {
-        padding: 0.68rem 0.9rem;
-        border-radius: 12px;
-    }
-
-    body.dashboard-single-screen .dash-kpi-card .kpi-top {
-        margin-bottom: 0.28rem;
-    }
-
-    body.dashboard-single-screen .dash-kpi-card .kpi-icon {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-    }
-
-    body.dashboard-single-screen .dash-kpi-card .kpi-value {
-        font-size: 1.28rem;
-    }
-
-    body.dashboard-single-screen .dash-kpi-card .kpi-meta {
-        margin-top: 0.2rem;
-        font-size: 0.7rem;
-    }
-
-    body.dashboard-single-screen .dash-charts-row {
-        flex: 1 1 auto;
-        min-height: 0;
-        align-items: stretch;
-    }
-
-    body.dashboard-single-screen .dash-chart-col {
-        height: 100%;
-        min-height: 0;
-    }
-
-    body.dashboard-single-screen .dash-chart-card {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        padding: 0.85rem 1rem;
-        border-radius: 14px;
-        min-height: 0;
-    }
-
-    body.dashboard-single-screen .dash-card-header {
-        margin-bottom: 0.55rem;
-        flex-shrink: 0;
-    }
-
-    body.dashboard-single-screen .dash-bokeh-host {
-        flex: 1 1 auto;
-        min-height: 180px;
-        height: 100%;
-    }
-
-    body.dashboard-single-screen .dash-compact-card {
-        padding: 0.85rem 1rem;
-        border-radius: 14px;
-    }
-}
-
-@media (max-width: 991.98px) {
-    .dash-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .dash-bokeh-host {
-        height: 280px;
-    }
 }
 
 /* Sidebar Overlay for Mobile */
